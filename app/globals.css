@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* dark theme (default) — all triplets are space-separated RGB channels */
+  --bg: 11 11 12;
+  --bg-raised: 19 19 21;
+  --bg-surface: 14 14 16;
+  --ink: 237 237 234;
+  --muted: 122 122 126;
+  --accent: 242 169 60;
+  --accent-2: 255 92 143;
+  --accent-3: 64 217 255;
+  --line: 237 237 234;
+  --line-alpha: 0.09;
+}
+
+.light {
+  --bg: 247 245 241;
+  --bg-raised: 238 233 224;
+  --bg-surface: 255 255 255;
+  --ink: 23 22 26;
+  --muted: 107 104 96;
+  --accent: 185 121 30;
+  --accent-2: 214 64 122;
+  --accent-3: 15 138 176;
+  --line: 23 22 26;
+  --line-alpha: 0.12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow, fill, stroke;
+  transition-duration: 0.35s;
+  transition-timing-function: ease;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
