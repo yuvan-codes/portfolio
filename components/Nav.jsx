@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ACCENT, LINE, MUTED, INK, bgA } from "./ui";
 import { useMode } from "@/lib/ModeContext";
 import ThemeToggle from "./ThemeToggle";
@@ -16,16 +16,37 @@ const LINKS = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const ticking = useRef(false);
   const { mode, setMode } = useMode();
   const recruiter = mode === "recruiter";
+
+  useEffect(() => {
+    function onScroll() {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(() => {
+        setCompact(window.scrollY > 48);
+        ticking.current = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-7 py-5"
+        className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-7 transition-all"
         style={{
-          backdropFilter: "blur(10px)",
-          background: `linear-gradient(to bottom, ${bgA(0.85)}, ${bgA(0)})`,
+          paddingTop: compact ? 12 : 20,
+          paddingBottom: compact ? 12 : 20,
+          backdropFilter: compact ? "blur(14px)" : "blur(10px)",
+          background: compact
+            ? bgA(0.92)
+            : `linear-gradient(to bottom, ${bgA(0.85)}, ${bgA(0)})`,
+          borderBottom: compact ? `1px solid ${LINE}` : "1px solid transparent",
         }}
       >
         <a href="#top" className="font-display font-bold text-[15px] tracking-wide" style={{ color: INK }}>

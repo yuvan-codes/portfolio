@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ACCENT, LINE, MUTED, INK, BG_SURFACE, bgA } from "./ui";
-import { PROFILE, EXPERIENCE, PROJECTS, SKILLS, CERTIFICATIONS } from "@/lib/portfolioData";
+import { PROFILE, EXPERIENCE, PROJECTS, CERTIFICATIONS } from "@/lib/portfolioData";
+import { TECH } from "@/lib/techStack";
 import { useMode } from "@/lib/ModeContext";
 
 const HELP = [
@@ -33,7 +34,7 @@ function runCommand(cmd, { setMode }) {
     case "projects":
       return PROJECTS.map((p) => `${p.name} — ${p.oneLine}`);
     case "skills":
-      return [SKILLS.join(", ")];
+      return [Object.values(TECH).map((t) => t.name).join(", ")];
     case "certs":
     case "certifications":
       return CERTIFICATIONS.map((c) => `${c.title} — ${c.issuer} (${c.year})`);

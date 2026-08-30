@@ -24,18 +24,18 @@ const plexSans = IBM_Plex_Sans({
 
 export const metadata = {
   metadataBase: new URL("https://yuvanshankar.dev"),
-  title: "Yuvan's Portfolio",
+  title: "Yuvan Shankar — AI / Software / Quant Systems",
   description:
     "Computer Science engineer specializing in AI/ML, full-stack software engineering and quantitative finance systems.",
   openGraph: {
-    title: "Yuvan's Portfolio",
+    title: "Yuvan Shankar — AI / Software / Quant Systems",
     description:
       "Computer Science engineer specializing in AI/ML, full-stack software engineering and quantitative finance systems.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yuvan Shankar S A",
+    title: "Yuvan Shankar",
     description: "AI · Software · Quant systems.",
   },
   icons: {
