@@ -41,7 +41,8 @@ components/
   Stack.jsx            thin wrapper: canonical categories → TechConstellation
   Hero.jsx / About.jsx / EngineeringDNA.jsx / Experience.jsx
   FlagshipProject.jsx  IR-futures case study (offline replay demo)
-  Projects.jsx         TaskFlow + Resume Ranker + NIMHANS Doctor/Patient LLM + smaller grid
+  Projects.jsx         TaskFlow + Resume Ranker + Good/Bad Doctor LLMs + Secure Embedded
+                       Device Platform (full cards) + GPT-2 / Leukemia (smaller grid)
   Contact.jsx
   Certifications.jsx   certification cards with thumbnail + verify-link placeholders
   RecruiterView.jsx    composes the Recruiter-only components below
@@ -49,19 +50,28 @@ components/
   RecruiterWhy.jsx     "What I Bring" — 3-point differentiator
   RecruiterSignals.jsx "Engineering Signals" — 5 domain groups from the tech model
   RecruiterExperience.jsx  vertical timeline, impact bullets, resolved stack
-  RecruiterProjects.jsx    problem → result evidence cards, resolved stack
+  RecruiterProjects.jsx    problem → result evidence cards, project-specific stack
   CommandPalette.jsx   ⌘K / Ctrl+K quick navigation
   Terminal.jsx         "$ ./yuvan" easter-egg terminal
 ```
 
 ## Architecture notes
 
-**One canonical tech model.** Every technology mentioned anywhere — Stack,
+**One canonical tech model.** Every technology chip anywhere — Stack,
 Recruiter Signals, Recruiter Experience/Projects, the terminal's `skills`
 command — resolves from `lib/techStack.js` by id. Nothing else stores a
-flat list of tech name strings. Each entry carries a `category`, a
-`description`, and a `level` (`production` / `project` / `working`) as an
-honesty marker, never a percentage or skill bar.
+flat list of tech name strings. Each entry has a `category` and a
+`description` written as "what did I actually do with this" evidence, not
+a generic definition.
+
+**Technologies vs. Capabilities — deliberately separate.** `TECH` in
+`lib/techStack.js` holds only named technologies, tools, frameworks,
+platforms, languages, databases, and infrastructure — rendered as
+interactive chips with logos. `CAPABILITIES` in the same file holds
+concepts and engineering practices (RAG, microservices, fine-tuning, SOFR,
+etc.) — rendered as plain grouped text in `Capabilities.jsx`, never as a
+chip with a logo. This split is intentional and approved; don't merge them
+back together.
 
 **Recruiter View is a distinct information architecture**, not Engineer
 View with animations stripped. It's a 30-second-summary → engineering
@@ -148,6 +158,27 @@ vercel
   `rounded-md` to the newer `rounded-[4px]` used in the redesigned
   components — a real but minor inconsistency, low priority vs. the rest
   of this pass.
+
+## Two-layer technology model
+
+There are deliberately **two separate layers**, and they don't fully overlap:
+
+- **Global inventory** (`lib/techStack.js` → `TECH`) — the approved chip
+  set shown in the Stack section's constellation. Fixed; don't add to it
+  without an explicit go-ahead.
+- **Project stacks** (`lib/portfolioData.js` → each `PROJECTS` entry's
+  `techStack` array) — the *complete*, real technology list for that
+  specific project, as plain strings. This intentionally includes
+  technologies that aren't in the global inventory — e.g. TaskFlow's
+  `techStack` includes **Socket.IO**, and the NIMHANS project's includes
+  **Gemini, Mistral, DeepSeek, and Med-LLaMA** — none of which are global
+  chips. That's correct, not a bug: a project can use more than the
+  approved global set, and its card should say so.
+
+`RecruiterProjects.jsx` renders `p.techStack` directly (no lookup against
+the global model). `RecruiterExperience.jsx` still resolves `techRefs`
+against the global `TECH` model via `resolveTech()`, since Experience
+entries intentionally only surface globally-approved chips.
 
 ## Next iterations (not yet built)
 

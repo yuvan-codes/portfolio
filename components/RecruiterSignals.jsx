@@ -2,11 +2,11 @@ import { ACCENT, LINE, MUTED, INK } from "./ui";
 import { TECH } from "@/lib/techStack";
 
 const SIGNALS = [
-  { label: "AI / ML", ids: ["rag", "langgraph", "finetuning", "pytorch"] },
-  { label: "Backend", ids: ["fastapi", "django", "nodejs", "restapis"] },
-  { label: "Systems", ids: ["docker", "githubactions", "microservices"] },
+  { label: "AI / ML", ids: ["pytorch", "langgraph", "openai"], extra: "Fine-tuning · RAG" },
+  { label: "Backend", ids: ["fastapi", "springboot", "nodejs", "expressjs"] },
+  { label: "Systems", ids: ["docker", "githubactions"], extra: "Microservices" },
   { label: "Data", ids: ["postgresql", "mongodb", "redis"] },
-  { label: "Quant", ids: ["python", "sql"] },
+  { label: "Quant", ids: ["python", "sql", "plsql"] },
 ];
 
 function names(ids) {
@@ -27,6 +27,7 @@ export default function RecruiterSignals() {
             </div>
             <div className="text-sm leading-relaxed" style={{ color: MUTED }}>
               {names(s.ids)}
+              {s.extra ? ` · ${s.extra}` : ""}
             </div>
           </div>
         ))}

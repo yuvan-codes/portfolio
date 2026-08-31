@@ -9,6 +9,7 @@ import RecruiterSignals from "./RecruiterSignals";
 import RecruiterExperience from "./RecruiterExperience";
 import RecruiterProjects from "./RecruiterProjects";
 import TechConstellation from "./TechConstellation";
+import EmailCopyButton from "./EmailCopyButton";
 
 const JUMPS = [
   { label: "Experience", id: "r-experience" },
@@ -110,9 +111,12 @@ export default function RecruiterView() {
           {PROFILE.status}.
         </p>
         <div className="flex flex-wrap gap-3 font-mono text-xs tracking-wide">
-          <a href={`mailto:${PROFILE.email}`} className="rounded-[4px] px-4 py-2.5" style={{ border: `1px solid ${LINE}`, color: INK }}>
-            EMAIL
-          </a>
+          <EmailCopyButton
+            email={PROFILE.email}
+            label="EMAIL"
+            className="rounded-[4px] px-4 py-2.5"
+            style={{ border: `1px solid ${LINE}`, color: INK }}
+          />
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-[4px] px-4 py-2.5" style={{ border: `1px solid ${LINE}`, color: INK }}>
             LINKEDIN
           </a>

@@ -1,10 +1,8 @@
 import { ACCENT, LINE, MUTED, INK } from "./ui";
 import { PROJECTS } from "@/lib/portfolioData";
-import { resolveTech } from "@/lib/techStack";
 import { useMode } from "@/lib/ModeContext";
 
 function ProjectCard({ p, onExplore }) {
-  const tech = resolveTech(p.techRefs);
   const isExternal = p.href?.startsWith("http");
 
   return (
@@ -23,9 +21,9 @@ function ProjectCard({ p, onExplore }) {
         <span style={{ color: INK }}>Result — </span>
         {p.result}
       </p>
-      {tech.length > 0 && (
+      {p.techStack?.length > 0 && (
         <div className="font-mono text-xs mt-4" style={{ color: MUTED }}>
-          {tech.map((t) => t.name).join(" · ")}
+          {p.techStack.join(" · ")}
         </div>
       )}
       <button

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ACCENT, LINE, MUTED, INK, accentA } from "./ui";
 import { useTheme } from "@/lib/ThemeContext";
-import { LEVEL_LABEL } from "@/lib/techStack";
 
 const ICON_HEX = {
   dark: { idle: "8A8A8E", active: "F2A93C" },
@@ -95,11 +94,7 @@ function CategoryBlock({ title, items, delay }) {
         style={{ color: MUTED, minHeight: 34 }}
       >
         {active ? (
-          <>
-            <span style={{ color: ACCENT }}>{LEVEL_LABEL[active.level]?.toUpperCase()}</span>
-            {" — "}
-            {active.description}
-          </>
+          active.description
         ) : (
           "Hover, focus, or tap a technology for context."
         )}

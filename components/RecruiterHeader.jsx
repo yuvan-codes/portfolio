@@ -1,5 +1,6 @@
 import { ACCENT, LINE, MUTED, INK } from "./ui";
 import { PROFILE } from "@/lib/portfolioData";
+import EmailCopyButton from "./EmailCopyButton";
 
 export default function RecruiterHeader() {
   return (
@@ -34,9 +35,12 @@ export default function RecruiterHeader() {
         >
           {PROFILE.resumeUrl ? "VIEW RÉSUMÉ →" : "RÉSUMÉ LINK NOT SET"}
         </a>
-        <a href={`mailto:${PROFILE.email}`} className="rounded-[4px] px-4 py-2.5" style={{ border: `1px solid ${LINE}`, color: INK }}>
-          EMAIL
-        </a>
+        <EmailCopyButton
+          email={PROFILE.email}
+          label="EMAIL"
+          className="rounded-[4px] px-4 py-2.5"
+          style={{ border: `1px solid ${LINE}`, color: INK }}
+        />
         <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-[4px] px-4 py-2.5" style={{ border: `1px solid ${LINE}`, color: INK }}>
           LINKEDIN
         </a>

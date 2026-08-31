@@ -19,13 +19,13 @@ const OTHER_PROJECTS = [
     title: "GPT-2 Transformer from Scratch",
     tag: "AI / SYSTEMS",
     desc: "GPT-2 decoder reimplemented in PyTorch — multi-head self-attention, causal masking and autoregressive decoding, served through Django REST APIs with sub-2s inference.",
-    stack: "PyTorch · Django · Streamlit",
+    stack: "Python · PyTorch · Django · Streamlit · DeepEval",
   },
   {
     title: "Parallelized Leukemia Detection",
     tag: "RESEARCH",
     desc: "Published ICAC 2024 book chapter — CNN-based leukemia detection at 95%+ accuracy, parallelized with Open-MPI for 3× faster inference.",
-    stack: "TensorFlow · Open-MPI",
+    stack: "TensorFlow · Open MPI · Python · C++",
   },
 ];
 
@@ -80,7 +80,7 @@ function TaskFlowCard() {
         state transitions, multi-assignee tracking, live presence and
         WebSocket-synced updates across connected clients.
       </p>
-      <TagRow tags={["REACT", "NODE.JS", "MONGODB", "REDIS", "SOCKET.IO", "DOCKER"]} />
+      <TagRow tags={["REACT", "NODE.JS", "EXPRESS.JS", "MONGODB", "REDIS", "SOCKET.IO", "DOCKER"]} />
       <div className="flex flex-wrap gap-4 mt-6 font-mono text-[13px] tracking-wide">
         <LinkButton href={TASKFLOW_LIVE_URL} label="LIVE DEMO →" primary comingSoon={!TASKFLOW_LIVE_URL} />
         <LinkButton href={TASKFLOW_GITHUB_FRONTEND} label="FRONTEND →" />
@@ -106,7 +106,7 @@ function ResumeRankerCard() {
         assessments with async pipelines processing 300+ resumes in under 30
         minutes.
       </p>
-      <TagRow tags={["OCR", "RAG", "LANGGRAPH", "FASTAPI", "POSTGRESQL", "CELERY"]} />
+      <TagRow tags={["PYTHON", "FASTAPI", "POSTGRESQL", "REDIS", "CELERY", "LANGGRAPH", "OPENAI", "LLAMA", "AZURE AI FOUNDRY"]} />
       <div className="flex flex-wrap gap-4 mt-6 font-mono text-[13px] tracking-wide">
         <LinkButton href={RESUME_RANKER_LIVE_URL} label="LIVE DEMO →" primary comingSoon={!RESUME_RANKER_LIVE_URL} />
         <LinkButton href={RESUME_RANKER_GITHUB_URL} label="GITHUB →" comingSoon={!RESUME_RANKER_GITHUB_URL} />
@@ -133,7 +133,7 @@ function NimhansCard() {
         open- and closed-source models, with DeepEval used to validate persona
         consistency and behavioural fidelity.
       </p>
-      <TagRow tags={["OPENAI", "GEMINI", "MISTRAL", "DEEPSEEK", "MED-LLAMA", "DEEPEVAL", "FINE-TUNING"]} />
+      <TagRow tags={["OPENAI", "GEMINI", "MISTRAL", "DEEPSEEK", "MED-LLAMA", "DEEPEVAL"]} />
       <div className="flex flex-wrap gap-x-8 gap-y-4 mt-6 font-mono text-xs" style={{ color: MUTED }}>
         <div>
           <div style={{ color: ACCENT }}>PERSONAS</div>
@@ -151,6 +151,46 @@ function NimhansCard() {
           <div style={{ color: ACCENT }}>EVALUATION</div>
           <div className="mt-1" style={{ color: INK }}>
             DeepEval behavioural validation
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SecureEmbeddedCard() {
+  return (
+    <div className="rounded-md p-8" style={{ border: `1px solid ${LINE}` }}>
+      <div className="font-mono text-[11px] tracking-[2px] mb-3" style={{ color: ACCENT }}>
+        EMBEDDED / SYSTEMS
+      </div>
+      <h4 className="font-display font-semibold text-2xl" style={{ color: INK }}>
+        Secure Embedded Device Management Platform
+      </h4>
+      <p className="text-[15px] leading-relaxed mt-4 max-w-2xl" style={{ color: MUTED }}>
+        A Windows-based device management platform for discovering,
+        configuring, monitoring, diagnosing and managing firmware on embedded
+        security devices — communicating over Serial and TCP/IP, with
+        CRC-validated firmware updates and failure recovery built in.
+      </p>
+      <TagRow tags={["C++", "C", "C#", ".NET", "WPF", "WIN32", "SERIAL COMMUNICATION", "TCP/IP", "GOOGLETEST"]} />
+      <div className="flex flex-wrap gap-x-8 gap-y-4 mt-6 font-mono text-xs" style={{ color: MUTED }}>
+        <div>
+          <div style={{ color: ACCENT }}>DOMAIN</div>
+          <div className="mt-1" style={{ color: INK }}>
+            Embedded / Systems
+          </div>
+        </div>
+        <div>
+          <div style={{ color: ACCENT }}>STATUS</div>
+          <div className="mt-1" style={{ color: INK }}>
+            Completed
+          </div>
+        </div>
+        <div>
+          <div style={{ color: ACCENT }}>VALIDATION</div>
+          <div className="mt-1" style={{ color: INK }}>
+            GoogleTest, CRC validation
           </div>
         </div>
       </div>
@@ -196,6 +236,12 @@ export default function Projects() {
       <div className="mt-6">
         <Reveal delay={0.14}>
           <NimhansCard />
+        </Reveal>
+      </div>
+
+      <div className="mt-6">
+        <Reveal delay={0.16}>
+          <SecureEmbeddedCard />
         </Reveal>
       </div>
 

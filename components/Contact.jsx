@@ -1,13 +1,17 @@
 "use client";
 
 import { ACCENT, LINE, MUTED, INK, Reveal, Section } from "./ui";
+import { PROFILE } from "@/lib/portfolioData";
+import EmailCopyButton from "./EmailCopyButton";
 
 const LINKS = [
-  { label: "EMAIL →", href: "mailto:yuvanshankar.sa@gmail.com" },
   { label: "LINKEDIN →", href: "https://www.linkedin.com/in/yuvan-shankar-s-a-bb65132a4/" },
   { label: "GITHUB →", href: "https://github.com/yuvan-codes" },
   { label: "RESUME →", href: "https://drive.google.com/file/d/1obHEDyRBLRM9l28jAHEncjdomq9aWAK-/view?usp=sharing" },
 ];
+
+const LINK_CLASS = "rounded px-5 py-3 transition-colors";
+const LINK_STYLE = { color: INK, border: `1px solid ${LINE}` };
 
 export default function Contact() {
   return (
@@ -26,12 +30,22 @@ export default function Contact() {
           Open to software engineering, AI/ML and quant-adjacent roles.
         </p>
         <div className="flex flex-wrap gap-4 mt-9 font-mono text-[13px] tracking-wide">
+          <EmailCopyButton
+            email={PROFILE.email}
+            label="EMAIL →"
+            className={LINK_CLASS}
+            style={LINK_STYLE}
+            onColor={ACCENT}
+            offColor={INK}
+          />
           {LINKS.map((l) => (
             <a
               key={l.label}
               href={l.href}
-              className="rounded px-5 py-3 transition-colors"
-              style={{ color: INK, border: `1px solid ${LINE}` }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK_CLASS}
+              style={LINK_STYLE}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = ACCENT;
                 e.currentTarget.style.color = ACCENT;
