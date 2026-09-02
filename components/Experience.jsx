@@ -2,6 +2,14 @@ import { ACCENT, LINE, MUTED, INK, Reveal, Eyebrow, Section } from "./ui";
 
 const EXPERIENCE = [
   {
+    role: "Quant Analyst Intern",
+    org: "Futures First",
+    period: "Jan 2026 – Jun 2026",
+    tags: ["SOFR / FED FUNDS", "PYTHON", "PL/SQL"],
+    desc:
+      "Built a modular Python analytics platform automating FIFO reconciliation and P&L computation across 500+ trades, plus SQL pipelines that cut report generation time by 35%.",
+  },
+  {
     role: "Associate AI Engineer",
     org: "Red Augment",
     period: "Feb 2025 – Dec 2025",
@@ -10,12 +18,12 @@ const EXPERIENCE = [
       "Owned backend AI systems end-to-end — an LLM fine-tuning pipeline shipping 10+ healthcare conversational models, Resume Ranker (OCR + RAG + LangGraph), and MLOps pipelines across 10+ production services.",
   },
   {
-    role: "Quant Analyst Intern",
-    org: "Futures First",
-    period: "Jan 2026 – Jun 2026",
-    tags: ["SOFR / FED FUNDS", "PYTHON", "PL/SQL"],
+    role: "Software Developer Intern",
+    org: "Skillmate.ai",
+    period: "May 2024 & Jul 2024",
+    tags: ["nextjs", "typescript", "react", "redux", "tailwindcss", "aws"],
     desc:
-      "Built a modular Python analytics platform automating FIFO reconciliation and P&L computation across 500+ trades, plus SQL pipelines that cut report generation time by 35%.",
+      "Built features for a mentor-mentee networking platform using Next.js, TypeScript, React, and Redux and contributed to AWS-based deployments and application monitoring.",
   },
 ];
 

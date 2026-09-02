@@ -5,24 +5,24 @@ import { ACCENT, LINE, MUTED, INK, accentA, Reveal, Eyebrow, Section } from "./u
 
 const DNA_NODES = [
   {
-    id: "ai",
-    label: "AI",
-    items: ["LLM integration", "NLP pipelines", "Model fine-tuning", "Prompt & retrieval systems"],
-  },
-  {
     id: "software",
     label: "SOFTWARE",
-    items: ["Backend architecture", "REST APIs", "Full-stack apps", "System design"],
+    items: ["Backend architecture", "REST APIs", "Microservices", "System design"],
+  },
+  {
+    id: "ai",
+    label: "AI",
+    items: ["LLM integration", "RAG & agentic workflows", "Vector retrieval & embeddings", "Fine-tuning & evaluation"],
+  },
+  {
+    id: "ml",
+    label: "ML",
+    items: ["Deep learning (PyTorch, TensorFlow)", "NLP", "Model evaluation & benchmarking", "Inference optimization"],
   },
   {
     id: "data",
     label: "DATA",
-    items: ["SQL & pipelines", "Statistical analysis", "Time-series data", "Financial datasets"],
-  },
-  {
-    id: "quant",
-    label: "QUANT",
-    items: ["Interest-rate futures", "Market microstructure", "Signal analysis", "Automation"],
+    items: ["SQL & data pipelines", "PL/SQL optimization", "Financial time-series data", "Document & OCR processing"],
   },
 ];
 

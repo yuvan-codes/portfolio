@@ -102,8 +102,8 @@ function ResumeRankerCard() {
       <p className="text-[15px] leading-relaxed mt-4 max-w-lg" style={{ color: MUTED }}>
         A multimodal AI recruitment platform combining OCR, Retrieval-Augmented
         Generation and LangGraph agentic workflows — automating candidate
-        evaluation across resumes, audio and video, supporting 10,000+
-        assessments with async pipelines processing 300+ resumes in under 30
+        evaluation across resumes, audio and video, supporting 10+
+        assessments with async pipelines processing 200+ resumes in under 30
         minutes.
       </p>
       <TagRow tags={["PYTHON", "FASTAPI", "POSTGRESQL", "REDIS", "CELERY", "LANGGRAPH", "OPENAI", "LLAMA", "AZURE AI FOUNDRY"]} />
