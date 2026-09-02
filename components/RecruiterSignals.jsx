@@ -2,11 +2,11 @@ import { ACCENT, LINE, MUTED, INK } from "./ui";
 import { TECH } from "@/lib/techStack";
 
 const SIGNALS = [
-  { label: "AI / ML", ids: ["pytorch", "langgraph", "openai"], extra: "Fine-tuning · RAG" },
-  { label: "Backend", ids: ["fastapi", "springboot", "nodejs", "expressjs"] },
-  { label: "Systems", ids: ["docker", "githubactions"], extra: "Microservices" },
-  { label: "Data", ids: ["postgresql", "mongodb", "redis"] },
-  { label: "Quant", ids: ["python", "sql", "plsql"] },
+  { label: "AI / ML", ids: ["pytorch", "tensorflow", "langgraph", "deepeval"], extra: "RAG · Fine-tuning" },
+  { label: "Backend", ids: ["fastapi", "django", "nodejs"], extra: "REST APIs · Microservices" },
+  { label: "Data", ids: ["postgresql", "mongodb", "redis", "faiss", "pinecone"] },
+  { label: "DevOps", ids: ["docker", "githubactions", "git"] },
+  { label: "Quant", ids: ["python", "sql"], extra: "SOFR · Fed Funds Futures" },
 ];
 
 function names(ids) {
